@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eko • Playful Portfolio</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <meta name="description" content="A highly interactive, fun, and creative portfolio.">
+</head>
+<body>
+  <!-- Custom playful cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Navbar -->
+  <nav id="topNav" class="navbar navbar-expand-lg navbar-light bg-transparent fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold brand" href="#hero">Eko<sup>•</sup></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-2">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#fun">Playground</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="hero" class="vh-100 position-relative overflow-hidden">
+    <!-- Animated background canvas -->
+    <canvas id="bg-canvas" class="position-absolute top-0 start-0 w-100 h-100"></canvas>
+
+    <div class="container h-100 position-relative">
+      <div class="row align-items-center h-100">
+        <div class="col-12 col-lg-7 text-center text-lg-start">
+          <h1 class="display-3 fw-bolder lh-1 name">Ahmad Eko Kurniawan</h1>
+          <p class="lead mt-3 mb-1 tagline">Application Support • Automation • Monitoring</p>
+          <p class="typed mt-2" aria-label="typing-intro"><span id="typewriter"></span><span class="caret">|</span></p>
+
+          <div class="mt-4 d-flex gap-3 justify-content-center justify-content-lg-start">
+            <a href="#projects" class="btn btn-pill btn-primary shadow-sm">View Projects</a>
+            <a href="#contact" class="btn btn-pill btn-outline-dark">Contact Me</a>
+          </div>
+        </div>
+        <div class="col-12 col-lg-5 mt-5 mt-lg-0 text-center">
+          <div class="avatar-wrapper mx-auto" data-tilt data-tilt-max="10" data-tilt-speed="400">
+            <img class="avatar" src="assets/avatar.svg" alt="Cartoon avatar of Eko" />
+            <div class="floating-badges">
+              <span class="badge bg-warning-subtle text-dark"><i class="fa-solid fa-robot"></i> AI</span>
+              <span class="badge bg-info-subtle text-dark"><i class="fa-solid fa-database"></i> SQL</span>
+              <span class="badge bg-success-subtle text-dark"><i class="fa-solid fa-gauge"></i> Monitoring</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll hint -->
+      <div class="scroll-hint text-center position-absolute start-50 translate-middle-x">
+        <span class="mouse"></span>
+        <span class="arrow">Scroll</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-6">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-12 col-lg-6">
+          <h2 class="section-title">About Me</h2>
+          <p class="text-muted">I’m Eko — an Application Support Engineer who enjoys building proactive monitoring, playful tooling, and tiny automations that punch above their weight.</p>
+          <ul class="list-unstyled about-facts">
+            <li><i class="fa-solid fa-bolt"></i> Loves turning noisy logs into clear signals.</li>
+            <li><i class="fa-solid fa-rocket"></i> Ships fast, iterates faster.</li>
+            <li><i class="fa-solid fa-joystick"></i> Builds mini games when stuck on bugs.</li>
+          </ul>
+
+          <!-- Timeline / Journey -->
+          <div class="timeline mt-4">
+            <div class="timeline-item">
+              <span class="dot"></span>
+              <div>
+                <h6>2021 → Now</h6>
+                <p>Application Support Engineer in banking; automation, monitoring, and SQL performance tuning.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="dot"></span>
+              <div>
+                <h6>2020</h6>
+                <p>Built first monitoring dashboard and alerting chatbot.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="dot"></span>
+              <div>
+                <h6>2018</h6>
+                <p>Fell in love with scripting and system tinkering.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="about-card p-4 rounded-4 shadow-sm">
+            <h5 class="mb-3">What I’m focusing on</h5>
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="pill">
+                  <i class="fa-solid fa-chart-line"></i>
+                  Proactive Monitoring
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="pill">
+                  <i class="fa-solid fa-gear"></i>
+                  Automation
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="pill">
+                  <i class="fa-solid fa-database"></i>
+                  SQL Tuning
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="pill">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                  CI/CD
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="py-6 gradient-bg text-dark">
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Skills</h2>
+
+      <!-- Bubbles -->
+      <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+        <span class="skill-bubble" data-tilt>Python</span>
+        <span class="skill-bubble" data-tilt>PowerShell</span>
+        <span class="skill-bubble" data-tilt>Elasticsearch</span>
+        <span class="skill-bubble" data-tilt>Kibana</span>
+        <span class="skill-bubble" data-tilt>Git</span>
+        <span class="skill-bubble" data-tilt>SQL</span>
+        <span class="skill-bubble" data-tilt>Bootstrap</span>
+        <span class="skill-bubble" data-tilt>Docker</span>
+      </div>
+
+      <!-- Radial charts -->
+      <div class="row g-4 justify-content-center">
+        <div class="col-6 col-md-3">
+          <div class="radial" data-percent="85">
+            <div class="inner">Python</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="radial" data-percent="80">
+            <div class="inner">SQL</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="radial" data-percent="75">
+            <div class="inner">Elastic</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="radial" data-percent="70">
+            <div class="inner">Automation</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress bars -->
+      <div class="row mt-5 g-3">
+        <div class="col-12 col-md-6">
+          <label class="form-label">Troubleshooting</label>
+          <div class="progress">
+            <div class="progress-bar" role="progressbar" style="--val: 90%" aria-label="Troubleshooting"></div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <label class="form-label">Observability / Monitoring</label>
+          <div class="progress">
+            <div class="progress-bar" role="progressbar" style="--val: 85%" aria-label="Observability"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="py-6">
+    <div class="container">
+      <h2 class="section-title text-center mb-4">Projects</h2>
+      <p class="text-center text-muted mb-5">Hover to tilt • Click for details</p>
+      <div class="row g-4">
+        <!-- Project Card -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModal"
+               data-title="Monitoring Bot"
+               data-img="assets/project1.png"
+               data-desc="A Telegram/WhatsApp bot that captures Kibana dashboards, detects red alerts, and sends summaries."
+               data-tags="Automation, Monitoring, Selenium">
+            <img src="assets/project1.png" alt="Monitoring Bot" class="w-100 rounded-4"/>
+            <div class="overlay">
+              <h5>Monitoring Bot</h5>
+              <span class="badge text-bg-light">Automation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModal"
+               data-title="Log Pipeline"
+               data-img="assets/project2.png"
+               data-desc="A Logstash pipeline parsing JSON/XML, normalizing fields to snake_case, and aggregating by GUID."
+               data-tags="Logstash, Elastic, Ruby">
+            <img src="assets/project2.png" alt="Log Pipeline" class="w-100 rounded-4"/>
+            <div class="overlay">
+              <h5>Log Pipeline</h5>
+              <span class="badge text-bg-light">Elastic</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="project-card" data-bs-toggle="modal" data-bs-target="#projectModal"
+               data-title="Deploy GUI"
+               data-img="assets/project3.png"
+               data-desc="PowerShell WPF tool for deploying from GitLab or local, with authentication, branch selection, and logs."
+               data-tags="PowerShell, WPF, DevOps">
+            <img src="assets/project3.png" alt="Deploy GUI" class="w-100 rounded-4"/>
+            <div class="overlay">
+              <h5>Deploy GUI</h5>
+              <span class="badge text-bg-light">DevOps</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4">
+          <div class="modal-header">
+            <h5 class="modal-title" id="projectTitle"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <img id="projectImg" class="w-100 rounded-3 mb-3" alt="Project image">
+            <p id="projectDesc" class="mb-2"></p>
+            <div id="projectTags" class="d-flex flex-wrap gap-2"></div>
+          </div>
+          <div class="modal-footer">
+            <a id="projectLive" href="#" target="_blank" class="btn btn-primary d-none">Live Demo</a>
+            <a id="projectRepo" href="#" target="_blank" class="btn btn-outline-dark d-none">Repository</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUN / PLAYGROUND -->
+  <section id="fun" class="py-6 gradient-bg-2">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <h2 class="section-title mb-0">Playground</h2>
+        <div class="d-flex gap-2">
+          <button id="emojiRainBtn" class="btn btn-pill btn-outline-dark"><i class="fa-regular fa-face-laugh-beam me-2"></i>Emoji Rain</button>
+          <button id="clearEmojiBtn" class="btn btn-pill btn-outline-dark"><i class="fa-solid fa-broom me-2"></i>Clear</button>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-2">
+        <div class="col-12 col-lg-6">
+          <div class="play-card p-3 rounded-4 shadow-sm">
+            <h5 class="mb-2"><i class="fa-solid fa-paintbrush me-2"></i>Mini Drawing Canvas</h5>
+            <canvas id="drawCanvas" width="700" height="420" class="w-100 rounded-3 border"></canvas>
+            <div class="mt-2 d-flex gap-2">
+              <input type="color" id="drawColor" value="#0f172a" class="form-control form-control-color"/>
+              <input type="range" id="drawSize" min="1" max="20" value="6" class="form-range w-50"/>
+              <button id="clearCanvas" class="btn btn-outline-dark btn-sm">Clear</button>
+              <a id="downloadCanvas" class="btn btn-primary btn-sm" download="drawing.png">Download</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="play-card p-3 rounded-4 shadow-sm">
+            <h5 class="mb-2"><i class="fa-solid fa-bounce-right me-2"></i>Bouncing Balls</h5>
+            <canvas id="bounceCanvas" width="700" height="420" class="w-100 rounded-3 border"></canvas>
+            <div class="mt-2 d-flex gap-2">
+              <button id="addBall" class="btn btn-outline-dark btn-sm">Add Ball</button>
+              <button id="resetBalls" class="btn btn-outline-dark btn-sm">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-6">
+    <div class="container">
+      <h2 class="section-title text-center mb-4">Contact</h2>
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+          <form id="contactForm" class="p-4 rounded-4 shadow-sm bg-white">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control form-control-lg" id="name" placeholder="Your name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control form-control-lg" id="email" placeholder="name@example.com" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Message</label>
+                <textarea class="form-control form-control-lg" id="message" rows="4" placeholder="Tell me something awesome..." required></textarea>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3 mt-4">
+              <button type="submit" class="btn btn-primary btn-pill">Send</button>
+              <div class="socials d-flex gap-3 ms-auto">
+                <a class="social" href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a class="social" href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a class="social" href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4 text-center small text-muted">
+    <p class="mb-1">Thanks for scrolling! 🚀</p>
+    <p class="mb-0">&copy; <span id="year"></span> Eko • Built with ❤️ using Bootstrap</p>
+  </footer>
+
+  <!-- Back-to-top -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Bootstrap, GSAP, VanillaTilt -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
